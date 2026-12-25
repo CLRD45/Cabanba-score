@@ -1,0 +1,49 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="bg" x2="0" y2="1">
+  <stop stop-color="#56301c"></stop>
+  <stop offset="1" stop-color="#1d100d"></stop>
+ </linearGradient>
+ <pattern id="motif" width="72" height="72" patternUnits="userSpaceOnUse">
+  <path d="M36 5 L65 36 36 67 7 36Z M36 19 L53 36 36 53 19 36Z" fill="none" stroke="#b17b3d" stroke-width="2" opacity=".22"></path>
+  <circle cx="36" cy="36" r="5" fill="#d69a48" opacity=".3"></circle>
+ </pattern>
+ <linearGradient id="gold" x2="0" y2="1">
+  <stop stop-color="#ffe17b"></stop><stop offset="1" stop-color="#d47a19"></stop>
+ </linearGradient>
+</defs>
+<rect width="512" height="512" rx="100" fill="url(#bg)"></rect>
+<rect width="512" height="512" rx="100" fill="url(#motif)"></rect>
+<text x="256" y="112" text-anchor="middle" font-family="Georgia,serif" font-size="67" font-weight="900" letter-spacing="-3" stroke="#28150e" stroke-width="8" paint-order="stroke">
+ <tspan fill="#ffd44f">C</tspan><tspan fill="#64c8ed">A</tspan><tspan fill="#b68de7">B</tspan><tspan fill="#ff6849">A</tspan><tspan fill="#65c6e8">N</tspan><tspan fill="#b78be5">G</tspan><tspan fill="#ffda59">A</tspan>
+</text>
+<path d="M65 160 Q256 125 447 160" fill="none" stroke="#d39a45" stroke-width="3" opacity=".65"></path>
+<!-- masque bleu -->
+<path d="M55 278 Q60 200 151 190 Q207 216 201 326 L170 405 Q108 438 70 376Z" fill="#1677b4" stroke="#65c8e5" stroke-width="7"></path>
+<path d="M83 250 L119 225 158 250 137 272 103 272Z" fill="#42c6e5"></path>
+<ellipse cx="112" cy="302" rx="17" ry="22" fill="#102c48"></ellipse>
+<ellipse cx="161" cy="302" rx="17" ry="22" fill="#102c48"></ellipse>
+<circle cx="112" cy="302" r="8" fill="#fff"></circle><circle cx="161" cy="302" r="8" fill="#fff"></circle>
+<path d="M137 320 L125 357 149 357Z" fill="#e9b34a"></path>
+<path d="M103 378 Q137 405 171 376 L160 394 113 394Z" fill="#f3e5c4" stroke="#102c48" stroke-width="5"></path>
+<!-- masque violet -->
+<path d="M311 225 Q370 180 443 237 L447 358 Q414 433 349 407 L309 340Z" fill="#7549a7" stroke="#c5a1ef" stroke-width="7"></path>
+<path d="M331 251 L370 225 420 252 399 275 352 274Z" fill="#d3a6ef"></path>
+<ellipse cx="359" cy="304" rx="17" ry="22" fill="#291c48"></ellipse>
+<ellipse cx="407" cy="304" rx="17" ry="22" fill="#291c48"></ellipse>
+<circle cx="359" cy="304" r="8" fill="#fff"></circle><circle cx="407" cy="304" r="8" fill="#fff"></circle>
+<path d="M384 323 L372 360 396 360Z" fill="#f0a94c"></path>
+<path d="M352 380 Q386 405 420 379 L410 396 362 396Z" fill="#fff0d6" stroke="#291c48" stroke-width="5"></path>
+<!-- masque central -->
+<path d="M194 205 Q256 147 318 205 L308 376 Q256 455 204 376Z" fill="url(#gold)" stroke="#ffdf77" stroke-width="8"></path>
+<path d="M217 216 L256 178 295 216 282 241 230 241Z" fill="#f9f0b5"></path>
+<path d="M228 267 Q244 248 257 267 Q270 248 286 267 L279 302 235 302Z" fill="#8b541d"></path>
+<ellipse cx="245" cy="281" rx="10" ry="13" fill="#17100c"></ellipse>
+<ellipse cx="269" cy="281" rx="10" ry="13" fill="#17100c"></ellipse>
+<circle cx="245" cy="278" r="4" fill="#fff"></circle><circle cx="269" cy="278" r="4" fill="#fff"></circle>
+<path d="M256 302 L238 347 256 361 274 347Z" fill="#b65a20"></path>
+<ellipse cx="256" cy="376" rx="20" ry="13" fill="#4a2113"></ellipse>
+<path d="M224 401 L256 435 288 401" fill="none" stroke="#f8d879" stroke-width="8"></path>
+<text x="256" y="477" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#f4d18a" letter-spacing="5">CABANGA</text>
+</svg>

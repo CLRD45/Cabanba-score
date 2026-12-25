@@ -1,0 +1,17 @@
+CABANGA — COMPTEUR DE POINTS
+Application web mobile installable (PWA), utilisable hors connexion après son premier chargement.
+
+PUBLICATION GITHUB
+1. Décompressez cabanga_mobile.zip.
+2. Publiez le contenu du dossier à la racine d'un dépôt GitHub public.
+3. Activez GitHub Pages sur la branche main et le dossier /(root).
+4. Ouvrez l'adresse HTTPS sur le téléphone, puis Chrome > ⋮ > Installer l'application.
+
+UTILISATION
+- Choisissez de 3 à 6 joueurs et leurs noms.
+- À la fin de chaque manche, saisissez pour chacun la somme des symboles négatifs de ses cartes restantes.
+- Les scores sont cumulés automatiquement.
+- La partie se termine dès qu'un joueur atteint au moins 18 points négatifs.
+- Le joueur ayant le plus petit total gagne.
+- Annuler permet de revenir sur la dernière manche.
+Les scores sont conservés localement dans le navigateur de l'appareil.

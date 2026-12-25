@@ -1,0 +1,42 @@
+<!doctype html><html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17251f"><meta name="description" content="Compteur de points pour Cabanga">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><title>Cabanga — Compteur</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1713;--p:#172720;--p2:#22382e;--line:#385044;--t:#f4f8f4;--m:#b0c1b5;--a:#a9d57b}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(155deg,#1d382b,var(--bg) 52%);color:var(--t);font:16px system-ui;min-height:100vh}
+main{width:min(100%,560px);margin:auto;padding:calc(16px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:12px;margin:6px 0 22px}.logo{width:49px;height:49px;border-radius:15px;background:#385d43;display:grid;place-items:center;font-size:26px}h1{font-size:23px;margin:0}header p{margin:2px 0 0;color:var(--m);font-size:13px}
+.card{background:rgba(23,39,32,.97);border:1px solid var(--line);border-radius:18px;padding:17px;margin:13px 0;box-shadow:0 12px 30px #0002}h2{font-size:18px;margin:0 0 14px}.muted{color:var(--m);font-size:13px}
+label{display:block;color:var(--m);font-size:13px;margin:12px 0 6px}input{width:100%;min-width:0;background:#101d17;color:var(--t);border:1px solid var(--line);border-radius:11px;padding:12px;font:inherit;outline:none}
+input:focus{border-color:var(--a)}button{border:0;border-radius:12px;padding:12px 14px;font:600 15px system-ui;cursor:pointer}.primary{background:var(--a);color:#152313;width:100%;margin-top:15px}.secondary{background:var(--p2);color:var(--t);border:1px solid var(--line)}.danger{background:#542f34;color:#ffe1e1}
+.count-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.count-grid button{background:var(--p2);color:var(--t);border:1px solid var(--line)}.count-grid button.active{background:#557d4c;border-color:#b9e28e}
+.player{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.player:last-child{border:0}.rank{width:30px;height:30px;border-radius:50%;background:var(--p2);display:grid;place-items:center;color:var(--m);font-weight:700;font-size:13px}.player-info{flex:1;min-width:0}.player-name{font-weight:650;overflow-wrap:anywhere}.sub{font-size:12px;color:var(--m);margin-top:2px}.total{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}.unit{font-size:11px;color:var(--m)}.score-input{width:90px;text-align:center;padding:10px}
+.toolbar{display:flex;gap:9px}.toolbar>*{flex:1}.pill{display:inline-block;background:#294335;border-radius:30px;padding:5px 10px;color:#d9efc8;font-size:12px}.notice{background:#203d2c;border:1px solid #527b4c;padding:13px;border-radius:13px;margin:12px 0}.hidden{display:none!important}.footer{text-align:center;color:var(--m);font-size:12px;padding:10px}
+@media(min-width:480px){main{padding-top:28px}.card{padding:20px}}
+</style></head><body><main>
+<header><div class="logo">🃏</div><div><h1>CABANGA</h1><p>Compteur de points</p></div><div style="margin-left:auto" class="pill">Limite : 18</div></header>
+<section id="setup" class="card"><h2>Nouvelle partie</h2><label>Nombre de joueurs</label><div class="count-grid" id="countGrid"></div><div id="nameFields"></div><button class="primary" id="startBtn">▶ Commencer la partie</button></section>
+<section id="game" class="hidden">
+<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Classement</h2><span class="pill" id="roundLabel">Manche 1</span></div><div id="winner" class="notice hidden"></div><div id="leaderboard"></div></div>
+<div class="card"><h2 id="entryTitle">Saisie de la manche 1</h2><p class="muted">Saisis le total des points négatifs de chaque joueur pour cette manche : additionne les symboles des cartes restantes (1, 2 ou 3 points par carte).</p><div id="scoreFields"></div><button class="primary" id="validateBtn">✓ Valider la manche</button></div>
+<div class="card"><div class="toolbar"><button class="secondary" id="undoBtn">↶ Annuler</button><button class="danger" id="newBtn">Nouvelle partie</button></div><p class="muted" id="historyLabel" style="text-align:center;margin:12px 0 0">0 manche enregistrée</p></div>
+</section><div class="footer">Scores conservés sur cet appareil · Le plus petit score gagne</div></main>
+<script>
+const $=s=>document.querySelector(s);let count=4,players=[],scores=[],history=[],round=1;
+function renderCount(){$('#countGrid').innerHTML='';for(let n=3;n<=6;n++){let b=document.createElement('button');b.textContent=n;b.className=n===count?'active':'';b.onclick=()=>{count=n;renderCount();renderNames()};$('#countGrid').append(b)}}
+function renderNames(){let old=[...document.querySelectorAll('.name-input')].map(x=>x.value);$('#nameFields').innerHTML='';for(let i=0;i<count;i++){let w=document.createElement('div'),l=document.createElement('label'),x=document.createElement('input');l.textContent='Joueur '+(i+1);x.className='name-input';x.placeholder='Joueur '+(i+1);x.value=old[i]||'Joueur '+(i+1);x.maxLength=24;w.append(l,x);$('#nameFields').append(w)}}
+function save(){localStorage.setItem('cabanga-state',JSON.stringify({players,history,round,count}))}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function start(){players=[...document.querySelectorAll('.name-input')].map((x,i)=>({name:x.value.trim()||'Joueur '+(i+1),total:0}));history=[];round=1;scores=players.map(()=>0);$('#setup').classList.add('hidden');$('#game').classList.remove('hidden');renderGame();save()}
+function renderGame(){$('#roundLabel').textContent='Manche '+round;$('#entryTitle').textContent='Saisie de la manche '+round;
+let order=players.map((p,i)=>({...p,i})).sort((a,b)=>a.total-b.total);$('#leaderboard').innerHTML=order.map((p,pos)=>`<div class="player"><div class="rank">${pos+1}</div><div class="player-info"><div class="player-name">${esc(p.name)}</div><div class="sub">${p.total>=18?'Limite de 18 atteinte':Math.max(0,18-p.total)+' pts avant la limite'}</div></div><div class="total">${p.total}</div><div class="unit">pts −</div></div>`).join('');
+let reached=players.filter(p=>p.total>=18),best=Math.min(...players.map(p=>p.total)),winners=players.filter(p=>p.total===best);$('#winner').classList.toggle('hidden',!reached.length);
+if(reached.length)$('#winner').innerHTML='🏁 <strong>Fin de partie !</strong><br>'+reached.map(p=>esc(p.name)).join(', ')+' a atteint au moins 18 points négatifs.<br><br>🏆 <strong>Gagnant'+(winners.length>1?'s':'')+' : '+winners.map(p=>esc(p.name)).join(', ')+'</strong> ('+best+' point'+(best>1?'s':'')+' négatif'+(best>1?'s':'')+')';
+$('#scoreFields').innerHTML=players.map((p,i)=>`<div class="player"><div class="player-info"><div class="player-name">${esc(p.name)}</div><div class="sub">Cumul : ${p.total} pts négatifs</div></div><input class="score-input" type="number" min="0" step="1" inputmode="numeric" data-index="${i}" value="${scores[i]??0}" aria-label="Points négatifs de ${esc(p.name)}"></div>`).join('');
+$('#undoBtn').disabled=!history.length;$('#undoBtn').style.opacity=history.length?1:.45;$('#historyLabel').textContent=history.length+' manche'+(history.length>1?'s':'')+' enregistrée'+(history.length>1?'s':'')}
+$('#validateBtn').onclick=()=>{let vals=[...document.querySelectorAll('.score-input')].map(x=>Math.max(0,Math.floor(Number(x.value)||0)));history.push(vals);players=players.map((p,i)=>({...p,total:p.total+vals[i]}));round++;scores=players.map(()=>0);renderGame();save()};
+$('#undoBtn').onclick=()=>{if(!history.length)return;let last=history.pop();players=players.map((p,i)=>({...p,total:Math.max(0,p.total-last[i])}));round=Math.max(1,round-1);scores=[...last];renderGame();save()};
+$('#newBtn').onclick=()=>{if(confirm('Commencer une nouvelle partie ? Les scores actuels seront effacés.')){localStorage.removeItem('cabanga-state');players=[];history=[];round=1;$('#game').classList.add('hidden');$('#setup').classList.remove('hidden')}};
+$('#startBtn').onclick=start;renderCount();renderNames();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
